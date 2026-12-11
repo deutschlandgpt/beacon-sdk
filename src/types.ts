@@ -59,6 +59,8 @@ export type FeedbackStatus =
   | 'waiting_for_user'
   /** Handed to the sales team; Beacon sets it, not the reporter. */
   | 'forwarded_to_sales'
+  /** Handed to the partner program; Beacon sets it, not the reporter. */
+  | 'forwarded_to_partner'
   | 'planned'
   | 'resolved'
   | 'wont_fix';

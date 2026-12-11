@@ -157,6 +157,25 @@ describe('Feedback', () => {
     expect(record.status).toBe('forwarded_to_sales');
   });
 
+  it('a returned feedback record can be forwarded to the partner program', async () => {
+    const fetch = mockFetch(async () =>
+      jsonResponse(
+        { feedback: { id: 'f-2', type: 'other', status: 'forwarded_to_partner' }, similar: [] },
+        201,
+      ),
+    );
+    const client = createClient(fetch, { apiKey: 'bk_test' });
+
+    const result = await client.feedback.submit({
+      type: 'other',
+      title: 'Reseller enquiry',
+      description: 'We would like to resell DeutschlandGPT',
+    });
+    const record: Pick<Feedback, 'status'> = result.feedback;
+
+    expect(record.status).toBe('forwarded_to_partner');
+  });
+
   it('submit() includes reporterStage and reporterTrialEndsAt in FormData when provided', async () => {
     let capturedBody: FormData | undefined;
 
